@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Download, Loader2, X, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { removeBackground, loadImage } from '@/utils/backgroundRemoval';
@@ -10,14 +10,6 @@ export const ImageProcessor = ({ imageFile, onReset }) => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState('');
   const { toast } = useToast();
-
-  useState(() => {
-    if (imageFile) {
-      const url = URL.createObjectURL(imageFile);
-      setOriginalUrl(url);
-      processImage(imageFile);
-    }
-  }, [imageFile]);
 
   const processImage = async (file) => {
     setIsProcessing(true);
@@ -45,6 +37,14 @@ export const ImageProcessor = ({ imageFile, onReset }) => {
       setProgress('');
     }
   };
+
+  useEffect(() => {
+    if (imageFile) {
+      const url = URL.createObjectURL(imageFile);
+      setOriginalUrl(url);
+      processImage(imageFile);
+    }
+  }, [imageFile]);
 
   const handleDownload = () => {
     if (processedUrl) {
